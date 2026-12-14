@@ -1,41 +1,34 @@
-# Who's that pokemon?
+# ¿Quién es ese Pokémon?
 
-Tenemos un juego que nos aparece la sombra de un pokemon, y tenemos que adivinar cúal es.
-Ponemos el nombre en el input y le damos al enter para comprobarlo.
+Aparece la silueta de un Pokémon. Escribe su nombre y pulsa **Enter** para comprobar la respuesta. El juego revela el resultado y comienza otra ronda. La interfaz y casi todo el JavaScript ya están preparados: tu trabajo es leer código ajeno, localizar errores y añadir una interacción.
 
-[Demo Funcional](https://omiras.github.io/who-is-that-pokemon/)
+[Demo original](https://omiras.github.io/who-is-that-pokemon/) · [Repositorio original](https://github.com/omiras/who-is-that-pokemon)
 
-## Requisitos
+## Preparación
 
-Nuestro programa falla en algunas partes y queremos añadir una funcionalidad nueva. Revisa el código y hazte una idea general de como funciona. Para ello, fijate sobretodo:
+Abre `index.html` con Live Server u otro servidor local. Necesitas Internet: los datos llegan de [PokéAPI](https://pokeapi.co/) y las imágenes, de su repositorio de sprites. No hay que instalar paquetes ni usar Node.js. Ten abierta la consola del navegador.
 
-1. Nombre de las variables globales
-2. Nombre de las funciones
-3. El desarrollador ha dejado comentarios. Asegúrate de leerlos.
-4. Pon todos los console.log que consideres, o usa el depurador de JavaScript en Google Chrome para establecer puntos de parada
+Antes de editar, lee `index.html` y `action.js`. Identifica las variables globales, el evento de Enter, la función que carga datos, la que elige un Pokémon y la que lo revela. Sigue los comentarios y usa `console.log()` o puntos de interrupción si te ayudan.
 
-### Errores detectados
+El archivo conserva algunos `var` del código original para practicar la lectura de código antiguo. Las funciones `main()` y `fetchPokemonData()` están declaradas como funciones, según lo trabajado en clase.
 
-Corrige los siguientes errores detectados. Cada uno suele resolverse modificando una única línea de código. No tienes por qué resolverlos en orden
+## Tareas
 
-1. la aplicación tan solo recupera 10 pokemons de la [PokeAPI](https://pokeapi.co/). Nos gustaría recuperar los pokemons de la primera generación (sí, tendrás que buscar cuantos pokemons hay en la primera genración)
-2. A pesar de que pongamos bien el nombre del pokemon, si lo ponemos en mayúsculas, no nos cuenta como acierto. Encuentra la línea que provoca esto y corrígela
-3. Nos han pedido que añadamos un botón que ponga "Check". Al hacer click en el, debe hacer lo mismo que el hecho de pulsar el enter
+1. **Primera generación.** La petición actual solo recupera diez Pokémon. Averigua cuántos pertenecen a la primera generación y ajusta el límite.
+2. **Mayúsculas.** Una respuesta correcta escrita en mayúsculas se considera incorrecta. Localiza la comparación y haz que no distinga entre mayúsculas y minúsculas.
+3. **Botón Check.** Añade un botón **Check** junto al campo. Al pulsarlo debe ocurrir lo mismo que al pulsar **Enter**. Reutiliza la función de comprobación existente.
 
-## Bonus divertido
+Puedes resolver las tareas en cualquier orden. Tras cada cambio, prueba una respuesta correcta y otra incorrecta. Comprueba que Enter y el botón se comportan igual. La API devuelve los nombres en inglés.
 
-Fíjate en la función _playPokemonMp3_. Añade un listener con un evento adecuado para que, cuando el usuario haga click en el input de adivinar el pokemon, se ejecuta dicha función. Como pista, el evento que buscas tiene que ver con el _focus_ de un elemento.
+## Ampliaciones opcionales
 
-## Bonus difícil
+- **Audio:** `playPokemonMp3()` ya reproduce un sonido. Haz que se ejecute cuando el campo de respuesta reciba el foco. Busca el evento adecuado.
+- **Índice aleatorio:** revisa `getRandomIntInclusive()`. Cambia temporalmente el límite a `1` y recarga varias veces. Compara los números que puede generar con los índices válidos de `pokemonData`. Explica el fallo, corrígelo y restaura el límite de la primera generación.
 
-¿Dirías que la función getRandomIntInclusive es adecuada para nuestro programa?
-Para averiguarlo
+## Ayuda con IA
 
-1. Establece el límite de pokemons a 1 (siempre recupera a bulbasaur de la API)
-2. Fíjate si se produce algún error al recargar la página
+Copia **todo** [PROMPT-PARA-IA.md](PROMPT-PARA-IA.md) en la conversación con la IA antes de hacerle una pregunta. El prompt está diseñado para darte pistas graduales sin resolverte el ejercicio.
 
-¿Qué está sucediendo?
+## Créditos
 
-## Motivación
-
-Muchas veces vamos a tener que entender código, más o menos bien hecho, que no es nuestro. Es importante tomar soltura en este tipo de situaciones.
+Adaptación didáctica del ejercicio de [omiras](https://github.com/omiras/who-is-that-pokemon), basado en el juego de [Marinsborg](https://www.marinsborg.com/simple-pokemon-guessing-game-javascript). Pokémon y sus imágenes pertenecen a sus respectivos titulares.
