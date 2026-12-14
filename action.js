@@ -30,15 +30,15 @@ function playPokemonMp3() {
 guess.addEventListener("focusin", playPokemonMp3);
 
 //function that fetched Pokemon data from the API
-const fetchPokemonData = async function (url) {
+async function fetchPokemonData(url) {
   return fetch(url).then((response) => response.json());
-};
+}
 //main function
-var main = async function () {
+async function main() {
   let response = await fetchPokemonData(pokemonUrl);
   pokemonData = response.results; //save API response to pokemonData variable
   getPokemon();
-};
+}
 
 //function that compares player's guess with Pokemon name and based on that either increases or resets streak
 function checkGuess() {
